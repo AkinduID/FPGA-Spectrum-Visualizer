@@ -49,7 +49,7 @@ begin
     stim_proc: process
     begin
             
-        -- Test case 1: (1+j1) * (1+j0) = 1 + 1j
+        -- Test case 1: (1+j1) * (1+j0) = 1 + j1
         a_re_tb <= to_signed(1,8);
         a_im_tb <= to_signed(1,8);
         b_re_tb <= to_signed(1,8);
@@ -61,14 +61,14 @@ begin
         b_im_tb <= to_signed(-1,8);
         wait for 20 ns;
 
-        -- Test case 3: (2+j3) * (4+j0) = 8 + 12j
+        -- Test case 3: (2+j3) * (4+j0) = 8 + j12
         a_re_tb <= to_signed(2,8);
         a_im_tb <= to_signed(3,8);
         b_re_tb <= to_signed(4,8);
         b_im_tb <= to_signed(0,8);
         wait for 20 ns;
 
-        -- Test case 4: (3+j2) * (1+j1) = 1 + 5j
+        -- Test case 4: (3+j2) * (1+j1) = 1 + j5
         a_re_tb <= to_signed(3,8);
         a_im_tb <= to_signed(2,8);
         b_re_tb <= to_signed(1,8);
