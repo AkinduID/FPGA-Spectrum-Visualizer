@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------------------
 -- Create Date: 26/08/2025 12:11:50 PM
 -- Design Name: FFT using FPGA
--- Module Name: cmplx_add - Behavioral
+-- Module Name: complx_add - Behavioral
 -- Project Name: 
 -- Target Devices: Basys3 (initially), Nexys A7
 ----------------------------------------------------------------------------------
