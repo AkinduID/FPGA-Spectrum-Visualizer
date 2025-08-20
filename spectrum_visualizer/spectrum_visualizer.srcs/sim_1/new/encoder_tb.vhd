@@ -18,14 +18,14 @@ architecture Behavioral of encoder_tb is
     -- Component declaration
     component encoder
         port(
-            d_in: in integer;
-            d_out: out std_logic_vector(2 downto 0)
+            d_in: IN INTEGER;
+            d_out: OUT STD_LOGIC_VECTOR(2 DOWNTO 0)
         );
     end component;
 
     -- Signals for testbench
-    signal d_in_tb : integer;
-    signal d_out_tb : std_logic_vector(2 downto 0);
+    signal d_in_tb : INTEGER;
+    signal d_out_tb : STD_LOGIC_VECTOR(2 DOWNTO 0);
 
 begin
 

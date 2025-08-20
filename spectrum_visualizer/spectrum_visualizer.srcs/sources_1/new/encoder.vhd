@@ -11,8 +11,8 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity encoder is
   Port ( 
-    d_in: in integer;
-    d_out: out std_logic_vector(2 downto 0)
+    d_in: IN integer;
+    d_out: OUT STD_LOGIC_VECTOR(2 DOWNTO 0)
     );
 end encoder;
 

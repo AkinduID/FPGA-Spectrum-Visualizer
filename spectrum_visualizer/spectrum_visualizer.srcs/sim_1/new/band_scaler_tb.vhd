@@ -17,13 +17,13 @@ architecture Behavioral of band_scaler_tb is
     
     component band_scaler
         Port (
-            d_in  : in  unsigned(15 downto 0);
-            d_out : out unsigned(2 downto 0)
+            d_in  : IN  UNSIGNED(15 DOWNTO 0);
+            d_out : OUT UNSIGNED(2 DOWNTO 0)
         );
     end component;
     
-    signal d_in_tb  : unsigned(15 downto 0) := (others => '0');
-    signal d_out_tb : unsigned(2 downto 0);
+    signal d_in_tb  : UNSIGNED(15 DOWNTO 0) := (others => '0');
+    signal d_out_tb : UNSIGNED(2 DOWNTO 0);
     
 begin
     -- Instantiate DUT
@@ -37,35 +37,35 @@ begin
     stim_proc: process
     begin
         -- Band 0 -> expect d_out = 000
-        d_in_tb <= to_unsigned(0, 16);
+        d_in_tb <= TO_UNSIGNED(0, 16);
         wait for 10 ns;
     
         -- Band 1 -> expect d_out = 001
-        d_in_tb <= to_unsigned(9000, 16);
+        d_in_tb <= TO_UNSIGNED(9000, 16);
         wait for 10 ns;
     
         -- Band 2 -> expect d_out = 010
-        d_in_tb <= to_unsigned(17000, 16);
+        d_in_tb <= TO_UNSIGNED(17000, 16);
         wait for 10 ns;
     
         -- Band 3 -> expect d_out = 011
-        d_in_tb <= to_unsigned(25000, 16);
+        d_in_tb <= TO_UNSIGNED(25000, 16);
         wait for 10 ns;
     
         -- Band 4 -> expect d_out = 100
-        d_in_tb <= to_unsigned(33000, 16);
+        d_in_tb <= TO_UNSIGNED(33000, 16);
         wait for 10 ns;
     
         -- Band 5 -> expect d_out = 101
-        d_in_tb <= to_unsigned(42000, 16);
+        d_in_tb <= TO_UNSIGNED(42000, 16);
         wait for 10 ns;
     
         -- Band 6 -> expect d_out = 110
-        d_in_tb <= to_unsigned(50000, 16);
+        d_in_tb <= TO_UNSIGNED(50000, 16);
         wait for 10 ns;
     
         -- Band 7 -> expect d_out = 111
-        d_in_tb <= to_unsigned(60000, 16);
+        d_in_tb <= TO_UNSIGNED(60000, 16);
         wait for 10 ns;
     
         wait; -- stop simulation

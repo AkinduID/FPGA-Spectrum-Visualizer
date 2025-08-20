@@ -13,13 +13,13 @@ use WORK.SAMPLE_BUFFER_PKG.ALL;
 
 entity sample_buffer is
     Port (
-        clk             : in STD_LOGIC;
-        reset           : in STD_LOGIC;
-        sample_in       : in unsigned(7 downto 0);
-        sample_valid    : in STD_LOGIC;
+        clk             : IN STD_LOGIC;
+        reset           : IN STD_LOGIC;
+        sample_in       : IN UNSIGNED(7 DOWNTO 0);
+        sample_valid    : IN STD_LOGIC;
         
-        buffer_valid    : out STD_LOGIC;
-        buffer_data     : out SAMPLE_BUFFER_TYPE
+        buffer_valid    : OUT STD_LOGIC;
+        buffer_data     : OUT SAMPLE_BUFFER_TYPE
     );
 end sample_buffer;
 
@@ -34,7 +34,7 @@ begin
         elsif rising_edge(clk) then
             if sample_valid = '1' then
                             
-                sample_buffer_data(255 downto 1) <= sample_buffer_data(254 downto 0);                
+                sample_buffer_data(255 DOWNTO 1) <= sample_buffer_data(254 DOWNTO 0);                
                 sample_buffer_data(0) <= sample_in;
                 
                 buffer_data <= sample_buffer_data;

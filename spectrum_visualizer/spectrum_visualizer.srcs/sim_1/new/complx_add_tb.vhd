@@ -18,19 +18,19 @@ architecture Behavioral of complx_add_tb is
     -- Component declaration
     component complx_add
         port(
-            a_re : in  signed(15 downto 0);
-            a_im : in  signed(15 downto 0);
-            b_re : in  signed(15 downto 0);
-            b_im : in  signed(15 downto 0);
-            y_re : out signed(15 downto 0);
-            y_im : out signed(15 downto 0)
+            a_re : IN  SIGNED(15 DOWNTO 0);
+            a_im : IN  SIGNED(15 DOWNTO 0);
+            b_re : IN  SIGNED(15 DOWNTO 0);
+            b_im : IN  SIGNED(15 DOWNTO 0);
+            y_re : OUT SIGNED(15 DOWNTO 0);
+            y_im : OUT SIGNED(15 DOWNTO 0)
         );
     end component;
 
     -- Testbench signals
-    signal a_re_tb, a_im_tb : signed(15 downto 0) := (others => '0');
-    signal b_re_tb, b_im_tb : signed(15 downto 0) := (others => '0');
-    signal y_re_tb, y_im_tb : signed(15 downto 0);
+    signal a_re_tb, a_im_tb : SIGNED(15 DOWNTO 0) := (others => '0');
+    signal b_re_tb, b_im_tb : SIGNED(15 DOWNTO 0) := (others => '0');
+    signal y_re_tb, y_im_tb : SIGNED(15 DOWNTO 0);
 
 begin
 
@@ -49,31 +49,31 @@ begin
     stim_proc: process
     begin
         -- Test case 1: (1+j2) + (3+j4) = 4 + j6
-        a_re_tb <= to_signed(1,16);
-        a_im_tb <= to_signed(2,16);
-        b_re_tb <= to_signed(3,16);
-        b_im_tb <= to_signed(4,16);
+        a_re_tb <= TO_SIGNED(1,16);
+        a_im_tb <= TO_SIGNED(2,16);
+        b_re_tb <= TO_SIGNED(3,16);
+        b_im_tb <= TO_SIGNED(4,16);
         wait for 20 ns;
 
         -- Test case 2: (-1+j1) + (2+j3) = 1 + j4
-        a_re_tb <= to_signed(-1,16);
-        a_im_tb <= to_signed(1,16);
-        b_re_tb <= to_signed(2,16);
-        b_im_tb <= to_signed(3,16);
+        a_re_tb <= TO_SIGNED(-1,16);
+        a_im_tb <= TO_SIGNED(1,16);
+        b_re_tb <= TO_SIGNED(2,16);
+        b_im_tb <= TO_SIGNED(3,16);
         wait for 20 ns;
 
         -- Test case 3: (0+j0) + (5+j-2) = 5 + j-2
-        a_re_tb <= to_signed(0,16);
-        a_im_tb <= to_signed(0,16);
-        b_re_tb <= to_signed(5,16);
-        b_im_tb <= to_signed(-2,16);
+        a_re_tb <= TO_SIGNED(0,16);
+        a_im_tb <= TO_SIGNED(0,16);
+        b_re_tb <= TO_SIGNED(5,16);
+        b_im_tb <= TO_SIGNED(-2,16);
         wait for 20 ns;
 
         -- Test case 4: (7+j-3) + (-2+j4) = 5 + j1
-        a_re_tb <= to_signed(7,16);
-        a_im_tb <= to_signed(-3,16);
-        b_re_tb <= to_signed(-2,16);
-        b_im_tb <= to_signed(4,16);
+        a_re_tb <= TO_SIGNED(7,16);
+        a_im_tb <= TO_SIGNED(-3,16);
+        b_re_tb <= TO_SIGNED(-2,16);
+        b_im_tb <= TO_SIGNED(4,16);
         wait for 20 ns;
 
         -- End simulation

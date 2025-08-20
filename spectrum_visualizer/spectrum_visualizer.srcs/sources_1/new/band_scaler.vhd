@@ -12,14 +12,14 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity band_scaler is
   Port ( 
-        d_in : in unsigned(15 downto 0);
-        d_out: out unsigned(2 downto 0)
+        d_in : IN UNSIGNED(15 DOWNTO 0);
+        d_out: OUT UNSIGNED(2 DOWNTO 0)
   );
 end band_scaler;
 
 architecture Behavioral of band_scaler is
 
 begin
-    d_out <= d_in(15 downto 13);
+    d_out <= d_in(15 DOWNTO 13);
 
 end Behavioral;

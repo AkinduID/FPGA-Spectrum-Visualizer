@@ -13,8 +13,8 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity decoder is
     port(
-        d_in   : in  std_logic_vector(7 downto 0);
-        d_out  : out unsigned(7 downto 0)
+        d_in   : IN  STD_LOGIC_VECTOR(7 DOWNTO 0);
+        d_out  : OUT UNSIGNED(7 DOWNTO 0)
     );
 end decoder;
 
@@ -23,7 +23,7 @@ architecture Behavioral of decoder is
 begin
     process(d_in)
     begin
-        d_out <= unsigned(d_in);
+        d_out <= UNSIGNED(d_in);
     end process;
 
 end Behavioral;

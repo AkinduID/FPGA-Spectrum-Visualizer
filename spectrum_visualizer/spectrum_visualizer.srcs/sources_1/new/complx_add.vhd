@@ -12,9 +12,9 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity complx_add is
     port(
-        a_re, a_im : in signed(15 downto 0);
-        b_re, b_im : in signed(15 downto 0);
-        y_re, y_im : out signed(15 downto 0)
+        a_re, a_im : IN SIGNED(15 DOWNTO 0);
+        b_re, b_im : IN SIGNED(15 DOWNTO 0);
+        y_re, y_im : OUT SIGNED(15 DOWNTO 0)
     );
 end complx_add;
 

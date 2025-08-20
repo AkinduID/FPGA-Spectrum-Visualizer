@@ -19,23 +19,23 @@ architecture Behavioral of sample_buffer_tb is
     -- Component declaration
     component sample_buffer
         port(
-            clk             : in STD_LOGIC;
-            reset           : in STD_LOGIC;
-            sample_in       : in unsigned(7 downto 0);
-            sample_valid    : in STD_LOGIC;
+            clk             : IN STD_LOGIC;
+            reset           : IN STD_LOGIC;
+            sample_in       : IN UNSIGNED(7 DOWNTO 0);
+            sample_valid    : IN STD_LOGIC;
             
-            buffer_valid    : out STD_LOGIC;
-            buffer_data     : out SAMPLE_BUFFER_TYPE
+            buffer_valid    : OUT STD_LOGIC;
+            buffer_data     : OUT SAMPLE_BUFFER_TYPE
         );
     end component;
 
     -- Signals for testbench
     signal clk_tb, reset_tb, sample_valid_tb, buffer_valid_tb : STD_LOGIC;
     signal buffer_data_tb: SAMPLE_BUFFER_TYPE := (others => (others => '0'));
-    signal sample_in_tb : unsigned(7 downto 0) := (others => '0');
+    signal sample_in_tb : UNSIGNED(7 DOWNTO 0) := (others => '0');
 
     -- Clock period
-    constant clk_period : time := 10 ns;
+    constant clk_period : TIME := 10 ns;
     
 begin
 
@@ -68,7 +68,7 @@ begin
         
         -- Feed samples 0 to 255
         for i in 0 to 255 loop
-            sample_in_tb    <= to_unsigned(i, 8);  -- convert integer to 8-bit unsigned
+            sample_in_tb    <= TO_UNSIGNED(i, 8);  -- convert integer to 8-bit unsigned
             wait for clk_period;
         end loop;
         

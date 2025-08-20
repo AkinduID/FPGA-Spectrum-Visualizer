@@ -18,15 +18,15 @@ architecture Behavioral of mag_cal_tb is
     -- Component declaration
     component mag_cal
         port(
-            x_re : in  signed(7 downto 0);
-            x_im : in  signed(7 downto 0);
-            mag : out unsigned(7 downto 0)
+            x_re : IN  SIGNED(7 DOWNTO 0);
+            x_im : IN  SIGNED(7 DOWNTO 0);
+            mag : OUT UNSIGNED(7 DOWNTO 0)
         );
     end component;
 
     -- Signals for testbench
-    signal x_re_tb, x_im_tb : signed(7 downto 0) := (others => '0');
-    signal mag_tb : unsigned(7 downto 0) := (others => '0');
+    signal x_re_tb, x_im_tb : SIGNED(7 DOWNTO 0) := (others => '0');
+    signal mag_tb : UNSIGNED(7 DOWNTO 0) := (others => '0');
 
 begin
 
@@ -43,28 +43,28 @@ begin
     begin
                 
         -- Test case 1: |(3+j4)|  = 5.04
-        x_re_tb <= to_signed(3, 8);
-        x_im_tb <= to_signed(4, 8);
+        x_re_tb <= TO_SIGNED(3, 8);
+        x_im_tb <= TO_SIGNED(4, 8);
         wait for 20 ns;
 
         -- Test case 2: |(-8 + j8)| = 10.72 
-        x_re_tb <= to_signed(-8, 8);
-        x_im_tb <= to_signed(8, 8);
+        x_re_tb <= TO_SIGNED(-8, 8);
+        x_im_tb <= TO_SIGNED(8, 8);
         wait for 20 ns;
 
         -- Test case 3: |(5 + j-12)| = 13.28
-        x_re_tb <= to_signed(5, 8);
-        x_im_tb <= to_signed(-12, 8);
+        x_re_tb <= TO_SIGNED(5, 8);
+        x_im_tb <= TO_SIGNED(-12, 8);
         wait for 20 ns;
 
         -- Test case 4: |(3 + j2)| = 3.62
-        x_re_tb <= to_signed(3, 8);
-        x_im_tb <= to_signed(2, 8);
+        x_re_tb <= TO_SIGNED(3, 8);
+        x_im_tb <= TO_SIGNED(2, 8);
         wait for 20 ns;
         
         -- Test case 5: |(100 + j240)| = 265.6
-        x_re_tb <= to_signed(100, 8);
-        x_im_tb <= to_signed(127, 8);
+        x_re_tb <= TO_SIGNED(100, 8);
+        x_im_tb <= TO_SIGNED(127, 8);
         wait for 20 ns;
 
         -- End simulation

@@ -17,13 +17,13 @@ architecture Behavioral of decoder_tb is
 
     component decoder
         port(
-            d_in  : in  std_logic_vector(7 downto 0);
-            d_out : out unsigned(7 downto 0)
+            d_in  : IN  STD_LOGIC_VECTOR(7 DOWNTO 0);
+            d_out : OUT UNSIGNED(7 DOWNTO 0)
         );
     end component;
     
-    signal d_in  : std_logic_vector(7 downto 0) := (others => '0');
-    signal d_out : unsigned(7 downto 0);
+    signal d_in  : STD_LOGIC_VECTOR(7 DOWNTO 0) := (others => '0');
+    signal d_out : UNSIGNED(7 DOWNTO 0);
 
 begin
     -- Instantiate DUT
