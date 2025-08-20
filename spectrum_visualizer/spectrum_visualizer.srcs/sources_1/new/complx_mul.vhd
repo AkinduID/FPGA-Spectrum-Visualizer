@@ -14,7 +14,7 @@ entity complx_mul is
  port(
     a_re, a_im : IN SIGNED(7 DOWNTO 0);
     b_re, b_im : IN SIGNED(7 DOWNTO 0);
-    y_re, y_im : OUT SIGNED(7 DOWNTO 0)
+    y_re, y_im : OUT SIGNED(15 DOWNTO 0)
  );
 end complx_mul;
 
@@ -33,7 +33,7 @@ begin
     res_im <= p2 + p3;
     
     -- scale back (same as your original intention)
-    y_re <= res_re(7 DOWNTO 0);
-    y_im <= res_im(7 DOWNTO 0);
+    y_re <= res_re;
+    y_im <= res_im;
 
 end Behavioral;

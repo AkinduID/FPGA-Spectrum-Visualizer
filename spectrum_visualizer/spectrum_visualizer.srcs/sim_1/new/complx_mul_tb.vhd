@@ -22,15 +22,15 @@ architecture Behavioral of complx_mul_tb is
             a_im : in  SIGNED(7 DOWNTO 0);
             b_re : in  SIGNED(7 DOWNTO 0);
             b_im : in  SIGNED(7 DOWNTO 0);
-            y_re : out SIGNED(7 DOWNTO 0);
-            y_im : out SIGNED(7 DOWNTO 0)
+            y_re : out SIGNED(15 DOWNTO 0);
+            y_im : out SIGNED(15 DOWNTO 0)
         );
     end component;
 
     -- Signals for testbench
     signal a_re_tb, a_im_tb : SIGNED(7 DOWNTO 0) := (others => '0');
     signal b_re_tb, b_im_tb : SIGNED(7 DOWNTO 0) := (others => '0');
-    signal y_re_tb, y_im_tb : SIGNED(7 DOWNTO 0);
+    signal y_re_tb, y_im_tb : SIGNED(15 DOWNTO 0);
 
 begin
 
