@@ -12,8 +12,8 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity butterfly_operator is
     Port (
-        a_re, a_im          : IN  SIGNED(7 DOWNTO 0);
-        b_re, b_im          : IN  SIGNED(7 DOWNTO 0);
+        a_re, a_im          : IN  SIGNED(15 DOWNTO 0);
+        b_re, b_im          : IN  SIGNED(15 DOWNTO 0);
         w_re, w_im          : IN  SIGNED(7 DOWNTO 0);
         valid_in            : IN  STD_LOGIC;
         a_out_re, a_out_im  : OUT SIGNED(15 DOWNTO 0);

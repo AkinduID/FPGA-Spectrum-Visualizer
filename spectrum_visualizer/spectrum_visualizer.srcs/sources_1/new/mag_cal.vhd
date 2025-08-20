@@ -12,7 +12,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity mag_cal is
     port(
-        x_re, x_im : IN  SIGNED(7 DOWNTO 0);
+        x_re, x_im : IN  SIGNED(15 DOWNTO 0);
         mag        : OUT UNSIGNED(7 DOWNTO 0)
     );
 end mag_cal;
@@ -21,7 +21,7 @@ architecture Behavioral of mag_cal is
 
 begin
     process(x_re, x_im)
-        variable max_val, min_val : SIGNED(7 DOWNTO 0);
+        variable max_val, min_val : SIGNED(15 DOWNTO 0);
         variable temp, temp_var   : UNSIGNED(15 DOWNTO 0);
     begin
         -- find max and min
@@ -38,12 +38,7 @@ begin
                     RESIZE(UNSIGNED(min_val), 8) * 40;
 
         temp := temp_var / 100;
-    
-        if temp >= 255 then
-            mag <= TO_UNSIGNED(255, 8);       -- directly make 8-bit unsigned
-        else
-            mag <= RESIZE(temp, 8);           -- temp is already unsigned
-        end if;
+        mag <= RESIZE(temp, 8);           -- temp is already unsigned
 
     end process;
 end Behavioral;

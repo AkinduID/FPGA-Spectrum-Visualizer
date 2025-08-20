@@ -12,7 +12,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity complx_mul is
  port(
-    a_re, a_im : IN SIGNED(7 DOWNTO 0);
+    a_re, a_im : IN SIGNED(15 DOWNTO 0);
     b_re, b_im : IN SIGNED(7 DOWNTO 0);
     y_re, y_im : OUT SIGNED(15 DOWNTO 0)
  );
@@ -23,10 +23,10 @@ architecture Behavioral of complx_mul is
     signal res_re, res_im : SIGNED(15 DOWNTO 0);
 begin    
     -- products
-    p0 <= a_re * b_re;   -- real * real
-    p1 <= a_im * b_im;   -- imag * imag
-    p2 <= a_re * b_im;   -- real * imag
-    p3 <= a_im * b_re;   -- imag * real
+    p0 <= RESIZE(a_re * b_re, 16);   -- real * real
+    p1 <= RESIZE(a_im * b_im, 16);   -- imag * imag
+    p2 <= RESIZE(a_re * b_im, 16);   -- real * imag
+    p3 <= RESIZE(a_im * b_re, 16);   -- imag * real
     
     -- combine
     res_re <= p0 - p1;
