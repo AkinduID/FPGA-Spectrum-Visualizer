@@ -9,7 +9,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-use WORK.SAMPLE_BUFFER_PKG.ALL;
+use WORK.DATA_TYPES_PKG.ALL;
 
 entity sample_buffer is
     Port (
@@ -19,12 +19,12 @@ entity sample_buffer is
         sample_valid    : IN STD_LOGIC;
         
         buffer_valid    : OUT STD_LOGIC;
-        buffer_data     : OUT SAMPLE_BUFFER_TYPE
+        buffer_data     : OUT DATA_BUFFER_ARRAY
     );
 end sample_buffer;
 
 architecture Behavioral of sample_buffer is
-    signal sample_buffer_data  : SAMPLE_BUFFER_TYPE := (others => (others => '0'));
+    signal sample_buffer_data  : DATA_BUFFER_ARRAY := (others => (others => '0'));
 begin
 
     process(clk)
@@ -33,9 +33,9 @@ begin
             sample_buffer_data <= (others => (others => '0'));
         elsif rising_edge(clk) then
             if sample_valid = '1' then
-                            
-                sample_buffer_data(255 DOWNTO 1) <= sample_buffer_data(254 DOWNTO 0);                
-                sample_buffer_data(0) <= sample_in;
+
+                sample_buffer_data(1 TO 255) <= sample_buffer_data(0 TO 254);                
+                sample_buffer_data(0) <= RESIZE(SIGNED(sample_in), 16) - TO_SIGNED(128, 16);
                 
                 buffer_data <= sample_buffer_data;
                 buffer_valid <= '1';

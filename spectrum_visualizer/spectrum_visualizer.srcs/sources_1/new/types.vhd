@@ -6,28 +6,38 @@
 -- Target Devices: Basys3 (initially), Nexys A7
 ----------------------------------------------------------------------------------
 
---------------------------SAMPLE_BUFFER-------------------------------------
+--------------------------DATA_TYPES-------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
-package SAMPLE_BUFFER_PKG is
-    subtype UNSIGNED_BYTE_TYPE is UNSIGNED(7 DOWNTO 0);
-    type SAMPLE_BUFFER_TYPE is ARRAY (255 DOWNTO 0) of UNSIGNED_BYTE_TYPE;
-end package;
-
-package body SAMPLE_BUFFER_PKG is
-end package body;
-
---------------------------TWIDDLE_ARRAY-------------------------------------
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-use IEEE.NUMERIC_STD.ALL;
-
-package TWIDDLE_ARRAY_PKG is
+package DATA_TYPES_PKG is
     subtype SIGNED_BYTE_TYPE is SIGNED(7 DOWNTO 0); 
     type TWIDDLE_ARRAY is ARRAY (0 TO 127) of SIGNED_BYTE_TYPE;
+    
+    subtype BUFFER_DATA_TYPE is SIGNED(15 DOWNTO 0); 
+    type DATA_BUFFER_ARRAY is ARRAY (0 TO 255) of BUFFER_DATA_TYPE;
+    
+    subtype BAND_DATA_TYPE is SIGNED(7 DOWNTO 0); 
+    type BAND_DATA_ARRAY is ARRAY (0 TO 7) of BAND_DATA_TYPE;
+    
+    subtype ADDRESS_DATA_TYPE is UNSIGNED(7 DOWNTO 0); 
+    type ADDRESS_DATA_ARRAY is ARRAY (0 TO 15) of ADDRESS_DATA_TYPE;
+    
+    subtype BUTTERFLY_OPERATOR_DATA_TYPE is SIGNED(7 DOWNTO 0);
+    type BUTTERFLY_INPUT_DATA_TYPE is ARRAY (0 to 15) of BUTTERFLY_OPERATOR_DATA_TYPE;
+    
+    subtype BUTTERFLY_OPERATOR_OUT_DATA_TYPE is SIGNED(15 DOWNTO 0);
+    type BUTTERFLY_OUTPUT_DATA_TYPE is ARRAY (0 to 15) of BUTTERFLY_OPERATOR_OUT_DATA_TYPE;
+        
+    subtype TWIDDLE_INDEX_DATA_TYPE is UNSIGNED(6 DOWNTO 0);
+    type TWIDDLE_INDEX_DATA_ARRAY_TYPE is ARRAY (0 to 15) of TWIDDLE_INDEX_DATA_TYPE;
+        
+    subtype TEMP_REVERSE_DATA_TYPE is SIGNED(15 DOWNTO 0);
+    type TEMP_REVERSE_DATA_ARRAY_TYPE is ARRAY (0 to 15) of TEMP_REVERSE_DATA_TYPE;
+        
+    type TEMP_INDEX_DATA_ARRAY_TYPE is ARRAY (0 to 15) of INTEGER RANGE 0 TO 127;
 end package;
 
-package body TWIDDLE_ARRAY_PKG is
+package body DATA_TYPES_PKG is
 end package body;

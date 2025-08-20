@@ -9,12 +9,10 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-use WORK.TWIDDLE_ARRAY_PKG.ALL;
+use WORK.DATA_TYPES_PKG.ALL;
 
 entity twiddle_rom is
     Port (
-        clk         : IN  STD_LOGIC;
-        reset       : IN  STD_LOGIC;
         stage       : IN  UNSIGNED(2 DOWNTO 0);
         index       : IN  UNSIGNED(6 DOWNTO 0); 
         valid_in    : IN  STD_LOGIC;
@@ -288,24 +286,18 @@ architecture Behavioral of twiddle_rom is
     );
     
 begin
-    process(clk)
+    process(valid_in)
         variable addr : INTEGER;
     begin
-        if reset = '1' then
-            w_re <= (others => '0');
-            w_im <= (others => '0');
-            valid_out <= '0';
+        if valid_in = '1' then            
+            addr := TO_INTEGER(SHIFT_LEFT(index, TO_INTEGER(8 - stage - 1))) MOD 128;
             
+            w_re <= TWIDDLE_REAL(addr);
+            w_im <= TWIDDLE_IMAG(addr);
+            valid_out <= '1';
         else
-            if valid_in = '1' then            
-                addr := TO_INTEGER(SHIFT_LEFT(index, TO_INTEGER(8 - stage - 1))) MOD 128;
-                
-                w_re <= TWIDDLE_REAL(addr);
-                w_im <= TWIDDLE_IMAG(addr);
-                valid_out <= '1';
-            else
-                valid_out <= '0';
-            end if;
+            valid_out <= '0';
         end if;
+
     end process;
 end Behavioral;

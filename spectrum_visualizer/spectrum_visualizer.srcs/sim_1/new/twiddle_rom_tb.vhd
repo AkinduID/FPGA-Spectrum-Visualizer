@@ -10,7 +10,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-use WORK.TWIDDLE_ARRAY_PKG.ALL;
+use WORK.DATA_TYPES_PKG.ALL;
 
 entity twiddle_rom_tb is
 end twiddle_rom_tb;
@@ -18,8 +18,6 @@ end twiddle_rom_tb;
 architecture Behavioral of twiddle_rom_tb is
     component twiddle_rom
         port(
-            clk         : IN  STD_LOGIC;
-            reset       : IN  STD_LOGIC;
             stage       : IN  UNSIGNED(2 DOWNTO 0);
             index       : IN  UNSIGNED(6 DOWNTO 0); 
             valid_in    : IN  STD_LOGIC;
@@ -29,7 +27,7 @@ architecture Behavioral of twiddle_rom_tb is
         );
     end component;
     
-    signal clk_tb, reset_tb, valid_in_tb, valid_out_tb : STD_LOGIC;
+    signal valid_in_tb, valid_out_tb : STD_LOGIC;
     signal stage_tb : UNSIGNED(2 DOWNTO 0);
     signal index_tb : UNSIGNED(6 DOWNTO 0); 
     signal w_re_tb : SIGNED(7 DOWNTO 0);
@@ -40,8 +38,6 @@ architecture Behavioral of twiddle_rom_tb is
 begin
     DUT: twiddle_rom
     port map(
-        clk => clk_tb,
-        reset => reset_tb,
         stage => stage_tb,
         index => index_tb,
         valid_in => valid_in_tb,     
@@ -49,22 +45,9 @@ begin
         w_im => w_im_tb,
         valid_out => valid_out_tb
     );
-
-    clock_generator: process
-    begin
-        clk_tb <= '0';
-        wait for clk_period / 2;
-        
-        clk_tb <= '1';
-        wait for clk_period / 2;
-    end process;
     
     simulation: process
     begin
-        reset_tb <= '1';
-        wait for 2 * clk_period;
-
-        reset_tb <= '0';
         valid_in_tb <= '1';
         
         stage_tb <= TO_UNSIGNED(0,3);

@@ -9,7 +9,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-use WORK.SAMPLE_BUFFER_PKG.ALL;
+use WORK.DATA_TYPES_PKG.ALL;
 
 entity sample_buffer_tb is
 end sample_buffer_tb;
@@ -25,13 +25,13 @@ architecture Behavioral of sample_buffer_tb is
             sample_valid    : IN STD_LOGIC;
             
             buffer_valid    : OUT STD_LOGIC;
-            buffer_data     : OUT SAMPLE_BUFFER_TYPE
+            buffer_data     : OUT DATA_BUFFER_ARRAY
         );
     end component;
 
     -- Signals for testbench
     signal clk_tb, reset_tb, sample_valid_tb, buffer_valid_tb : STD_LOGIC;
-    signal buffer_data_tb: SAMPLE_BUFFER_TYPE := (others => (others => '0'));
+    signal buffer_data_tb: DATA_BUFFER_ARRAY := (others => (others => '0'));
     signal sample_in_tb : UNSIGNED(7 DOWNTO 0) := (others => '0');
 
     -- Clock period

@@ -12,8 +12,6 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity butterfly_operator is
     Port (
-        clk                 : IN  STD_LOGIC;
-        reset               : IN  STD_LOGIC;
         a_re, a_im          : IN  SIGNED(7 DOWNTO 0);
         b_re, b_im          : IN  SIGNED(7 DOWNTO 0);
         w_re, w_im          : IN  SIGNED(7 DOWNTO 0);
@@ -28,7 +26,7 @@ architecture Behavioral of butterfly_operator is
     signal bw_re, bw_im : SIGNED(15 DOWNTO 0);
 begin
 
-    COMPLX_MUL: entity work.complx_mul
+    complx_mul: entity work.complx_mul
         port map(
             a_re => b_re,
             a_im => b_im,
@@ -38,31 +36,22 @@ begin
             y_im => bw_im
         );
      
-    process(clk)
+    process(valid_in)
     begin
-        if reset = '1' then
-            a_out_re <= (others => '0');
-            a_out_im <= (others => '0');
-            b_out_re <= (others => '0');
-            b_out_im <= (others => '0');
-            valid_out <= '0';
-
-        elsif rising_edge(clk) then
-            if valid_in = '1' then
+        if valid_in = '1' then
+        
+            -- Butterfly outputs (truncate multiplier's 16-bit result to 8-bit)
+            --  A + B . W
+            a_out_re <= resize(a_re + bw_re, 16);
+            a_out_im <= resize(a_im + bw_im, 16);
             
-                -- Butterfly outputs (truncate multiplier's 16-bit result to 8-bit)
-                --  A + B . W
-                a_out_re <= resize(a_re + bw_re, 16);
-                a_out_im <= resize(a_im + bw_im, 16);
-                
-                -- A - B . W
-                b_out_re <= resize(a_re - bw_re, 16);
-                b_out_im <= resize(a_im - bw_im, 16);
-                
-                valid_out <= '1';
-            else
-                valid_out <= '0';
-            end if;
+            -- A - B . W
+            b_out_re <= resize(a_re - bw_re, 16);
+            b_out_im <= resize(a_im - bw_im, 16);
+            
+            valid_out <= '1';
+        else
+            valid_out <= '0';
         end if;
     end process;
 end Behavioral;
