@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------
--- Create Date: 26/08/2025 12:11:50 PM
+-- Create Date: 26/09/2025 12:11:50 PM
 -- Design Name: FFT using FPGA
 -- Module Name: mag_cal - Simulation
 -- Project Name: 
@@ -20,13 +20,13 @@ architecture Behavioral of mag_cal_tb is
         port(
             x_re : IN  SIGNED(15 DOWNTO 0);
             x_im : IN  SIGNED(15 DOWNTO 0);
-            mag : OUT UNSIGNED(7 DOWNTO 0)
+            mag : OUT UNSIGNED(15 DOWNTO 0)
         );
     end component;
 
     -- Signals for testbench
     signal x_re_tb, x_im_tb : SIGNED(15 DOWNTO 0) := (others => '0');
-    signal mag_tb : UNSIGNED(7 DOWNTO 0) := (others => '0');
+    signal mag_tb : UNSIGNED(15 DOWNTO 0) := (others => '0');
 
 begin
 

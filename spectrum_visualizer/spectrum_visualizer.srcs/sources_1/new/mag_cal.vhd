@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------
--- Create Date: 26/08/2025 12:11:50 PM
+-- Create Date: 26/09/2025 12:11:50 PM
 -- Design Name: FFT using FPGA
 -- Module Name: mag_cal - Behavioral
 -- Project Name: 
@@ -13,7 +13,7 @@ use IEEE.NUMERIC_STD.ALL;
 entity mag_cal is
     port(
         x_re, x_im : IN  SIGNED(15 DOWNTO 0);
-        mag        : OUT UNSIGNED(7 DOWNTO 0)
+        mag        : OUT UNSIGNED(15 DOWNTO 0)
     );
 end mag_cal;
 
@@ -22,7 +22,7 @@ architecture Behavioral of mag_cal is
 begin
     process(x_re, x_im)
         variable max_val, min_val : SIGNED(15 DOWNTO 0);
-        variable temp, temp_var   : UNSIGNED(15 DOWNTO 0);
+        variable temp, temp_var   : UNSIGNED(31 DOWNTO 0);
     begin
         -- find max and min
         if ABS(x_re) > ABS(x_im) then
@@ -34,11 +34,16 @@ begin
         end if;
 
         -- compute (96*max + 40*min)/100
-        temp_var := RESIZE(UNSIGNED(max_val), 8) * 96 +
-                    RESIZE(UNSIGNED(min_val), 8) * 40;
-
-        temp := temp_var / 100;
-        mag <= RESIZE(temp, 8);           -- temp is already unsigned
+        temp_var := RESIZE(UNSIGNED(max_val), 16) * 96 +
+                    RESIZE(UNSIGNED(min_val), 16) * 40;
+        
+        if temp_var MOD 100 >= 80 then
+            temp := (temp_var / 100) + 1;
+        else
+            temp := (temp_var / 100);
+        end if;
+        
+        mag <= RESIZE(temp, 16);           -- temp is already unsigned
 
     end process;
 end Behavioral;

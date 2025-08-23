@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------
--- Create Date: 26/08/2025 12:11:50 PM
+-- Create Date: 26/09/2025 12:11:50 PM
 -- Design Name: FFT using FPGA
 -- Module Name: butterfly_operator - Behavioral
 -- Project Name: 
@@ -15,10 +15,8 @@ entity butterfly_operator is
         a_re, a_im          : IN  SIGNED(15 DOWNTO 0);
         b_re, b_im          : IN  SIGNED(15 DOWNTO 0);
         w_re, w_im          : IN  SIGNED(7 DOWNTO 0);
-        valid_in            : IN  STD_LOGIC;
         a_out_re, a_out_im  : OUT SIGNED(15 DOWNTO 0);
-        b_out_re, b_out_im  : OUT SIGNED(15 DOWNTO 0);
-        valid_out           : OUT STD_LOGIC
+        b_out_re, b_out_im  : OUT SIGNED(15 DOWNTO 0)
     );
 end butterfly_operator;
 
@@ -28,30 +26,21 @@ begin
 
     complx_mul: entity work.complx_mul
         port map(
-            a_re => b_re,
-            a_im => b_im,
-            b_re => w_re,
-            b_im => w_im,
-            y_re => bw_re,
-            y_im => bw_im
+            b_re => b_re,
+            b_im => b_im,
+            w_re => w_re,
+            w_im => w_im,
+            bw_re => bw_re,
+            bw_im => bw_im
         );
      
-    process(valid_in)
-    begin
-        if valid_in = '1' then
+    -- Butterfly outputs (truncate multiplier's 16-bit result to 8-bit)
+    --  A + B . W
+    a_out_re <= resize(a_re + bw_re, 16);
+    a_out_im <= resize(a_im + bw_im, 16);
+    
+    -- A - B . W
+    b_out_re <= resize(a_re - bw_re, 16);
+    b_out_im <= resize(a_im - bw_im, 16);
         
-            -- Butterfly outputs (truncate multiplier's 16-bit result to 8-bit)
-            --  A + B . W
-            a_out_re <= resize(a_re + bw_re, 16);
-            a_out_im <= resize(a_im + bw_im, 16);
-            
-            -- A - B . W
-            b_out_re <= resize(a_re - bw_re, 16);
-            b_out_im <= resize(a_im - bw_im, 16);
-            
-            valid_out <= '1';
-        else
-            valid_out <= '0';
-        end if;
-    end process;
 end Behavioral;
