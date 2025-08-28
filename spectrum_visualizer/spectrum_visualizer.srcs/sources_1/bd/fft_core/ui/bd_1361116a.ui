@@ -1,0 +1,33 @@
+{
+   ExpandedHierarchyInLayout: "",
+   guistr: "# # String gsaved with Nlview 6.8.5  2018-01-30 bk=1.4354 VDI=40 GEI=35 GUI=JA:1.6 non-TLS
+#  -string -flagsOSRD
+preplace port m_axis_data_tready_0 -pg 1 -y -110 -defaultsOSRD
+preplace port s_axis_data_tlast_0 -pg 1 -y -160 -defaultsOSRD
+preplace port s_axis_data_tvalid_0 -pg 1 -y -80 -defaultsOSRD
+preplace port m_axis_data_tvalid_0 -pg 1 -y -90 -defaultsOSRD
+preplace port aclk_0 -pg 1 -y 20 -defaultsOSRD
+preplace port s_axis_config_tvalid_0 -pg 1 -y 0 -defaultsOSRD
+preplace port s_axis_data_tready_0 -pg 1 -y 110 -defaultsOSRD
+preplace port m_axis_data_tlast_0 -pg 1 -y -130 -defaultsOSRD
+preplace port s_axis_config_tready_0 -pg 1 -y -20 -defaultsOSRD
+preplace portBus s_axis_config_tdata_0 -pg 1 -y -40 -defaultsOSRD
+preplace portBus m_axis_data_tdata_0 -pg 1 -y -150 -defaultsOSRD
+preplace portBus s_axis_data_tdata_0 -pg 1 -y -140 -defaultsOSRD
+preplace inst xfft_0 -pg 1 -lvl 1 -y -70 -defaultsOSRD
+preplace netloc xfft_0_m_axis_data_tlast 1 1 1 N
+preplace netloc s_axis_config_tvalid_0_1 1 0 1 N
+preplace netloc m_axis_data_tready_0_1 1 0 2 -30J 90 390
+preplace netloc xfft_0_s_axis_config_tready 1 0 2 -10 100 400J
+preplace netloc s_axis_config_tdata_0_1 1 0 1 N
+preplace netloc s_axis_data_tlast_0_1 1 0 1 -30
+preplace netloc xfft_0_m_axis_data_tdata 1 1 1 N
+preplace netloc s_axis_data_tvalid_0_1 1 0 1 N
+preplace netloc xfft_0_m_axis_data_tvalid 1 1 1 N
+preplace netloc aclk_0_1 1 0 1 N
+preplace netloc xfft_0_s_axis_data_tready 1 0 2 -20 110 NJ
+preplace netloc s_axis_data_tdata_0_1 1 0 1 N
+levelinfo -pg 1 -50 190 440 -top -230 -bot 240
+",
+}
+
