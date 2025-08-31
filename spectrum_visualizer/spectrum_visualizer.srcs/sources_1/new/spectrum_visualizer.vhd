@@ -28,6 +28,10 @@ architecture Behavioral of spectrum_visualizer is
     );
     end component;
 
+    -- Signals for Audio
+    signal data_sample      : std_logic_vector(15 downto 0);
+    signal data_valid       : std_logic;
+
     -- Signals for FFT
     signal fft_config_tdata : std_logic_vector(7 downto 0);
     signal fft_config_valid : std_logic := '0';
@@ -47,7 +51,20 @@ architecture Behavioral of spectrum_visualizer is
 begin
 
     rst_high <= sys_rst;
-    
+
+    -- Processing
+    SAMPLE_BUFFER : entity work.sample_buffer
+    port map (
+        clk => sys_clk, 
+        rst => rst_high,
+        audio_sample => data_sample, 
+        sample_valid => data_valid,
+        m_axis_data_tdata => fft_in_tdata, 
+        m_axis_data_tvalid => fft_in_valid,
+        m_axis_data_tlast => fft_in_last, 
+        m_axis_data_tready => fft_in_ready
+    );
+
     process(sys_clk)
     begin
         if rising_edge(sys_clk) then
