@@ -1,5 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.fft_sys_pkg.ALL;
 
 entity spectrum_visualizer is
     Port (
@@ -45,6 +46,8 @@ architecture Behavioral of spectrum_visualizer is
     signal fft_out_last  : std_logic;
     signal fft_out_ready : std_logic;
 
+    signal scaler_out_data  : t_scaled_array;
+    signal scaler_out_valid : std_logic;
     signal config_sent : boolean := false;
     signal rst_high : std_logic;
 
@@ -96,6 +99,18 @@ begin
         m_axis_data_tvalid_0 => fft_out_valid,
         m_axis_data_tlast_0 => fft_out_last,
         m_axis_data_tready_0 => fft_out_ready
+    );
+
+    AUDIO_PROCESSOR : entity work.post_fft_wrapper
+    port map (
+        clk => sys_clk, 
+        rst => rst_high,
+        s_axis_data_tdata => fft_out_tdata, 
+        s_axis_data_tvalid => fft_out_valid,
+        s_axis_data_tlast => fft_out_last, 
+        s_axis_data_tready => fft_out_ready,
+        final_data_out => scaler_out_data, 
+        final_valid_out => scaler_out_valid
     );
 
 end Behavioral;
