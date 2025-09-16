@@ -30,7 +30,10 @@ begin
         real_out => int_real_arr, imag_out => int_imag_arr, valid_out => int_buf_valid
     );
 
-    final_data_out <= (others => 0); -- for this need to add a scaler to match the type. refer it in packages
-    final_valid_out <= '1';
-    
+    U_SCALER : entity work.scaling_unit
+    port map (
+        clk => clk, rst => rst,
+        real_in => int_real_arr, imag_in => int_imag_arr, valid_in => int_buf_valid,
+        scaled_data => final_data_out, data_ready => final_valid_out
+    );
 end Behavioral;
