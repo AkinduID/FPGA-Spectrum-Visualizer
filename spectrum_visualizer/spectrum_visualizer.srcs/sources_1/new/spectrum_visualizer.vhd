@@ -5,7 +5,14 @@ use work.fft_sys_pkg.ALL;
 entity spectrum_visualizer is
     Port (
         sys_clk     : in STD_LOGIC;
-        sys_rst     : in STD_LOGIC
+        sys_rst     : in STD_LOGIC;
+
+        -- VGA Output
+        vga_hs      : out STD_LOGIC;
+        vga_vs      : out STD_LOGIC;
+        vga_r       : out STD_LOGIC_VECTOR (3 downto 0);
+        vga_g       : out STD_LOGIC_VECTOR (3 downto 0);
+        vga_b       : out STD_LOGIC_VECTOR (3 downto 0)
     );
 end spectrum_visualizer;
 
@@ -111,6 +118,19 @@ begin
         s_axis_data_tready => fft_out_ready,
         final_data_out => scaler_out_data, 
         final_valid_out => scaler_out_valid
+    );
+
+    VGA_DRIVER : entity work.vga_visualizer
+    port map (
+        clk_100 => sys_clk, 
+        rst => rst_high,
+        spectrum_data => scaler_out_data, 
+        spectrum_valid => scaler_out_valid,
+        vga_hs => vga_hs, 
+        vga_vs => vga_vs,
+        vga_r => vga_r, 
+        vga_g => vga_g, 
+        vga_b => vga_b
     );
 
 end Behavioral;
