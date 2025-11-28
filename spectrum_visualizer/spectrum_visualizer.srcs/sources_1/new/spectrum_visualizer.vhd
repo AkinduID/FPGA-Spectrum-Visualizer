@@ -7,6 +7,9 @@ entity spectrum_visualizer is
         sys_clk     : in STD_LOGIC;
         sys_rst     : in STD_LOGIC;
 
+        -- UART Input (Audio from PC)
+        uart_rx     : in STD_LOGIC;
+
         -- Audio Out (Mono PWM)
         aud_pwm     : out STD_LOGIC;
         aud_sd      : out STD_LOGIC;
@@ -65,6 +68,17 @@ architecture Behavioral of spectrum_visualizer is
 begin
 
     rst_high <= sys_rst;
+
+    -- Input SOurce
+    UART_RECEIVER : entity work.uart_audio_receiver
+    generic map ( clk_freq => 100_000_000, baud_rate => 921600 )
+    port map (
+        clk => sys_clk, 
+        rst => rst_high, 
+        rx_line => uart_rx,
+        sample_out => data_sample, 
+        sample_valid => data_valid
+    );
 
     -- Audio output
     AUDIO_DRIVER : entity work.pwm_audio_interface
