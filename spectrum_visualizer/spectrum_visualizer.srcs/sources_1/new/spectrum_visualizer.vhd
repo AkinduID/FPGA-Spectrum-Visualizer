@@ -7,6 +7,10 @@ entity spectrum_visualizer is
         sys_clk     : in STD_LOGIC;
         sys_rst     : in STD_LOGIC;
 
+        -- Audio Out (Mono PWM)
+        aud_pwm     : out STD_LOGIC;
+        aud_sd      : out STD_LOGIC;
+
         -- VGA Output
         vga_hs      : out STD_LOGIC;
         vga_vs      : out STD_LOGIC;
@@ -61,6 +65,16 @@ architecture Behavioral of spectrum_visualizer is
 begin
 
     rst_high <= sys_rst;
+
+    -- Audio output
+    AUDIO_DRIVER : entity work.pwm_audio_interface
+    port map (
+        clk => sys_clk,
+        rst => rst_high,
+        sample_in => data_sample,
+        pwm_out => aud_pwm,
+        pwm_sd  => aud_sd
+    );
 
     -- Processing
     SAMPLE_BUFFER : entity work.sample_buffer
