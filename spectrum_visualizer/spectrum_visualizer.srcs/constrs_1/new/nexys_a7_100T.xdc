@@ -5,6 +5,9 @@ create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports { s
 #Buttons (Reset - Active High mapping)
 set_property -dict { PACKAGE_PIN N17   IOSTANDARD LVCMOS33 } [get_ports { sys_rst }];
 
+#USB-RS232 Interface (Audio Input)
+set_property -dict { PACKAGE_PIN C4    IOSTANDARD LVCMOS33 } [get_ports { uart_rx }];
+
 #VGA Connector
 set_property -dict { PACKAGE_PIN A3    IOSTANDARD LVCMOS33 } [get_ports { vga_r[0] }];
 set_property -dict { PACKAGE_PIN B4    IOSTANDARD LVCMOS33 } [get_ports { vga_r[1] }];
