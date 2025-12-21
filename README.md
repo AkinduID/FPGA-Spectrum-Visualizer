@@ -6,6 +6,10 @@ A real-time audio spectrum analyzer implemented on FPGA using Verilog/VHDL, feat
 
 This project implements a hardware-accelerated spectrum visualizer on an FPGA platform. Audio signals are processed in real-time using Fast Fourier Transform (FFT) to analyze frequency components and display them as a visual spectrum.
 
+## Demonstration
+
+[![Project Demo](https://img.youtube.com/vi/IGiimWZq4xk/0.jpg)](https://www.youtube.com/watch?v=IGiimWZq4xk)
+
 ## Project Structure
 
 ```
