@@ -63,3 +63,10 @@ xvlog.*
 
 ## checkpoint files
 *.dcp
+
+# Python virtual environment
+venv/
+.venv/
+
+# Audio files
+*.wav
