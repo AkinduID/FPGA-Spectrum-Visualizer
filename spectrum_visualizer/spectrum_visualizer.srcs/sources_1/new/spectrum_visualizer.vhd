@@ -8,7 +8,12 @@ entity spectrum_visualizer is
         sys_rst     : in STD_LOGIC;
 
         -- UART Input (Audio from PC)
-        uart_rx     : in STD_LOGIC;
+        -- uart_rx     : in STD_LOGIC;
+
+        -- I2S Microphone (INMP441)
+        i2s_sck     : out STD_LOGIC;
+        i2s_ws      : out STD_LOGIC;
+        i2s_sd      : in  STD_LOGIC;
 
         -- Audio Out (Mono PWM)
         aud_pwm     : out STD_LOGIC;
@@ -70,13 +75,26 @@ begin
     rst_high <= sys_rst;
 
     -- Input SOurce
-    UART_RECEIVER : entity work.uart_audio_receiver
-    generic map ( clk_freq => 100_000_000, baud_rate => 921600 )
+    -- UART_RECEIVER : entity work.uart_audio_receiver
+    -- generic map ( clk_freq => 100_000_000, baud_rate => 921600 )
+    -- port map (
+    --    clk => sys_clk, 
+    --    rst => rst_high, 
+    --  rx_line => uart_rx,
+    --    sample_out => data_sample, 
+    --    sample_valid => data_valid
+    -- );
+
+    -- Input source: INMP441 I2S microphone
+    I2S_RECEIVER : entity work.i2s_audio_receiver
+    generic map ( clk_freq => 100_000_000, sck_freq => 3_072_000 )
     port map (
-        clk => sys_clk, 
-        rst => rst_high, 
-        rx_line => uart_rx,
-        sample_out => data_sample, 
+        clk => sys_clk,
+        rst => rst_high,
+        i2s_sd => i2s_sd,
+        i2s_sck => i2s_sck,
+        i2s_ws => i2s_ws,
+        sample_out => data_sample,
         sample_valid => data_valid
     );
 
